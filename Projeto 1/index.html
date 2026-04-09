@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<title>Aventura na Floresta</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* FUNDO */
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+
+/* TÍTULO */
+.titulo{
+    font-family:'Orbitron', sans-serif;
+    color:#00ff88;
+}
+
+/* TOPO */
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+/* MENU */
+.menu{
+    display:flex;
+    gap:10px;
+}
+
+.menu button{
+    background:#00aa55;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:Arial;
+}
+
+.menu button:hover{
+    background:#00ff88;
+    color:black;
+}
+
+/* HOME */
+#home{
+    text-align:center;
+}
+
+/* IMAGEM */
+.fundo-jogo{
+    width:80%;
+    height:70vh;
+    margin:20px auto;
+
+    background:url("fundo/imagemfundo.png") no-repeat center;
+    background-size:cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+}
+
+/* BOTÃO JOGAR */
+.jogar{
+    margin-bottom:50px;
+    padding:25px 60px;
+    font-size:20px;
+    background:#00ff88;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* USUARIO */
+.usuario-box{
+    margin:20px;
+}
+
+.usuario-box input{
+    padding:10px;
+}
+
+.usuario-box button{
+    padding:10px;
+}
+
+/* CARDS */
+.card{
+    display:none;
+    width:80%;
+    margin:30px auto;
+    background:#111;
+    padding:30px;
+    border-radius:10px;
+    line-height:1.6;
+}
+
+/* VOLTAR */
+.voltar{
+    margin-top:20px;
+    padding:10px 20px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+}
+
+/* BLUR */
+.blur{
+    filter:blur(5px);
+}
+
+/* TEMA CLARO */
+.tema-claro{
+    background:white;
+    color:black;
+}
+
+.tema-claro .card{
+    background:#eee;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+    .topo{flex-direction:column;}
+    .menu{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <h1 class="titulo">🌳 AVENTURA NA FLORESTA</h1>
+
+    <div class="menu">
+        <button onclick="mostrar('historia')">História</button>
+        <button onclick="mostrar('persona')">Persona</button>
+        <button onclick="mostrar('controles')">Controles</button>
+        <button onclick="mostrar('personagens')">Personagens</button>
+        <button onclick="mostrar('quem')">Quem Somos</button>
+        <button onclick="mostrar('compra')">Comprar</button>
+        <button onclick="tema()">Tema</button>
+    </div>
+</header>
+
+<!-- HOME -->
+<div id="home">
+
+<div class="usuario-box">
+<input id="nomeUsuario" placeholder="Digite seu nome">
+<button onclick="salvarNome()">OK</button>
+<p id="saudacao"></p>
+</div>
+
+<div class="fundo-jogo">
+<button class="jogar" onclick="jogar()">▶ JOGAR</button>
+</div>
+
+</div>
+
+<!-- HISTORIA -->
+<div id="historia" class="card">
+<h2>História</h2>
+<p>
+Em um mundo antigo e mágico, existia um cristal poderoso conhecido como 
+<strong>Cristal da Vida</strong>. Esse cristal mantinha o equilíbrio da floresta, 
+protegendo todas as criaturas e mantendo a natureza viva. Porém, um mago maligno, sedento por poder, 
+roubou o cristal e espalhou o caos por toda a floresta. Árvores começaram a morrer, criaturas ficaram agressivas e o ambiente se 
+tornou perigoso. Você é um explorador corajoso que decidiu enfrentar essa ameaça. Sua missão é atravessar a floresta, derrotar inimigos como 
+slimes e enfrentar o mago do mal para recuperar o cristal perdido. A jornada não será fácil, mas o destino da floresta depende de você.
+</p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<!-- PERSONA -->
+<div id="persona" class="card">
+<h2>Persona</h2>
+<p>
+Nome: Rafael Silva<br><br> Idade: 15 anos<br><br> 
+Perfil: Jogador casual que gosta de jogos de aventura e exploração.<br><br> 
+Objetivo: Se divertir jogando algo simples, mas desafiador.<br><br> 
+Dores: - Jogos muito difíceis ou complicados<br> - Falta de objetivos claros<br><br> 
+Solução do site: O jogo foi desenvolvido para ser acessível, divertido e direto, com controles simples e uma história envolvente.
+</p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<!-- CONTROLES -->
+<div id="controles" class="card">
+<h2>Controles</h2>
+<p>➡️ Direita - Pernonagem vai andar para a direita |
+     ⬅️ Esquerda - Personagem vai andar para a esquerda
+     | ⬆️ ou ESPAÇO para pular - Personagem pula os obstaculos | ⬇️ para agachar - 
+     Personagem se agacha para passar por lugares baixos</p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<!-- PERSONAGENS -->
+<div id="personagens" class="card">
+<h2>Personagens</h2>
+<p>Explorador - Tipo: Jogador (Player) Descrição: Um jovem aventureiro com mochila, 
+    roupa simples e espírito curioso. Ele explora a floresta em busca do Cristal da Luz. 
+    Habilidades: Andar e pular Coletar itens 
+    Mago do Mal - Tipo: Inimigo aéreo Comportamento: Voa de um lado para o outro Ataca quando o jogador chega perto
+    
+    Slimes - Tipo: Inimigo terrestre Descrição: Criaturas viscosas que vivem em áreas úmidas e atacam o jogador ao tocar.</p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<!-- QUEM SOMOS -->
+<div id="quem" class="card">
+<h2 style="color:#00ff88;">Quem Somos</h2>
+<p>
+<span style="color:#00ff88; font-weight:bold;"> 
+    O desenvolvedor: Vitor Matheus </span> <br><br> 
+    Meu nome é Vitor Matheus, desenvolvi este site com o objetivo de 
+    apresentar um jogo com foco em aventura e exploração. 
+    O projeto foi criado para demonstrar habilidades em desenvolvimento web, 
+    utilizando HTML, CSS e JavaScript, com interatividade e organização. 
+    Caso queira saber mais sobre o projeto, entre em contato: <br><br> 
+    📱 WhatsApp: (44) 99914-4443
+</p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<!-- COMPRA -->
+<div id="compra" class="card">
+<h2>Compra</h2>
+<p>Preço: R$ 29,90</p>
+<button onclick="comprar()">Comprar</button>
+<p id="msg"></p>
+<button class="voltar" onclick="voltar()">Voltar</button>
+</div>
+
+<script>
+
+/* ABAS */
+function mostrar(id){
+    document.getElementById("home").style.display="none";
+    document.querySelectorAll('.card').forEach(c=>c.style.display='none');
+    document.getElementById(id).style.display="block";
+}
+
+/* VOLTAR */
+function voltar(){
+    document.getElementById("home").style.display="block";
+    document.querySelectorAll('.card').forEach(c=>c.style.display='none');
+}
+
+/* JOGAR */
+function jogar(){
+    alert("Iniciando jogo...");
+}
+
+/* COMPRA */
+function comprar(){
+    let dinheiro = prompt("Quanto você tem?");
+    if(dinheiro >= 29.90){
+        document.getElementById("msg").innerText="Compra realizada!";
+    }else{
+        document.getElementById("msg").innerText="Saldo insuficiente!";
+    }
+}
+
+/* TEMA */
+function tema(){
+    document.body.classList.toggle("tema-claro");
+}
+
+/* NOME */
+function salvarNome(){
+    let nome=document.getElementById("nomeUsuario").value;
+    document.getElementById("saudacao").innerText="Bem-vindo, "+nome;
+}
+
+/* INÍCIO */
+window.onload=function(){
+
+    alert("🎉 GRANDE LANÇAMENTO!");
+
+    let nome=prompt("Qual seu nome?");
+    if(nome){
+        document.getElementById("saudacao").innerText="Bem-vindo, "+nome;
+    }
+
+    let idade=prompt("Qual sua idade?");
+    if(idade<12){
+        alert("Acesso limitado!");
+        document.getElementById("personagens").classList.add("blur");
+    }else{
+        alert("Acesso completo!");
+    }
+}
+</script>
+
+</body>
+</html>
